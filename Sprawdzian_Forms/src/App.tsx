@@ -159,6 +159,11 @@ function App() {
     }
     set_error_rodzaj(temp);
   }
+  function Przesyl(){
+    if (error_for_mail.length == 0&&error_for_names.length == 0 && error_for_phone.length == 0 && error_for_rodzaj.length ==0) {
+      console.log("thats how far i went")
+    }
+  }
   return (
     <>
       {/* <!-- NAVBAR --> */}
@@ -229,7 +234,7 @@ function App() {
                 Dodaj uczestnika
               </h2>
 
-              <form onSubmit={(e)=> e.preventDefault()}>
+              <form onSubmit={(e) => {e.preventDefault(); Przesyl();}}>
 
                 <div className="mb-3">
                   <label className="form-label" htmlFor="name">
